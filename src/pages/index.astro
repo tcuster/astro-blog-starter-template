@@ -1,64 +1,278 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getCollection } from 'astro:content';
+
+const recent = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+const email = 'thomas.s.custer+bip@gmail.com';
+
+const roadmap = [
+	{ text: 'Start a project with SMART goals' },
+	{ text: 'Grasp the very basics for this blog', tool: 'Astro', href: 'https://docs.astro.build', link: 'guide' },
+	{ text: 'Level up my skills for the project', tool: 'GoLang', href: 'https://go.dev/doc/', link: 'docs' },
+	{ text: 'Tip a toe in market research', tool: 'Hugo', href: 'https://github.com/gohugoio/hugo', link: 'github' },
+	{ text: 'Tracking planned work', tool: 'Trello', href: 'https://trello.com', link: 'trello.com' },
+	{ text: 'Share progress/updates', tool: 'this blog' },
+	{ text: 'Retrospective', tool: 'the quadrant thing', href: 'https://www.mural.co/templates/retrospective', link: 'link' },
+];
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>Handshake</h1>
-			<p>
-				Welcome to my simple and chill blog about software development.		
-			</p>
-			<p>
-				Looking for information about Thomas Ward Custer, brother of George Armstrong Custer? I got you:
-			</p>
-			<p>
-				Du suchst Informationen über Thomas Ward Custer, den Bruder von George Armstrong Custer? Hier wirst du fündig:
-			</p>
-			<ul>
-				<li> English 🇺🇸</li>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} wide>
+	<section class="hero">
+		<p class="eyebrow">Handshake</p>
+		<h1>A simple and chill blog about software development.</h1>
+		<p class="lede">
+			This project is to craft a static site generator in Golang. The lens through which I make
+			decisions is the "foot-in-the-door" goal.
+		</p>
+		<div class="cta">
+			<a class="btn primary" href="/blog">Read the blog</a>
+			<a class="btn" href="/about">About me</a>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="section-head">
+			<h2>Recent posts</h2>
+			<a href="/blog">View all <span aria-hidden="true">→</span></a>
+		</div>
+		<div class="grid">
+			{recent.map((post) => <PostCard post={post} />)}
+		</div>
+	</section>
+
+	<section class="section split">
+		<div>
+			<h2>On my mind</h2>
+			<p class="muted">Here are a few ideas I'm working through.</p>
+		</div>
+		<ol class="roadmap">
+			{
+				roadmap.map((item) => (
+					<li>
+						<span class="item">{item.text}</span>
+						{item.tool && (
+							<span class="tool">
+								{item.tool}
+								{item.href && (
+									<>
+										{' · '}
+										<a href={item.href}>{item.link}</a>
+									</>
+								)}
+							</span>
+						)}
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section class="section panel">
+		<h2>Looking for Thomas Ward Custer?</h2>
+		<p class="muted">
+			Looking for information about Thomas Ward Custer, brother of George Armstrong Custer? I got you.
+			<br />
+			<span lang="de">
+				Du suchst Informationen über Thomas Ward Custer, den Bruder von George Armstrong Custer? Hier wirst du fündig.
+			</span>
+		</p>
+
+		<div class="columns">
+			<div>
+				<h3><span aria-hidden="true">🇺🇸</span> English</h3>
 				<ul>
-					<li> <a href="https://www.nps.gov/libi/learn/historyculture/capt-tom-custer.htm">National Park Service</a></li>
-					<li> <a href="https://www.battlefields.org/learn/articles/tom-custer-honor-twice-over">American Battlefield Trust</a></li>
-					<li> <a href="https://www.cem.va.gov/history/Thomas-Custer.asp">US Department of Veteran Affairs</a></li>
+					<li><a href="https://www.nps.gov/libi/learn/historyculture/capt-tom-custer.htm">National Park Service</a></li>
+					<li><a href="https://www.battlefields.org/learn/articles/tom-custer-honor-twice-over">American Battlefield Trust</a></li>
+					<li><a href="https://www.cem.va.gov/history/Thomas-Custer.asp">US Department of Veterans Affairs</a></li>
 				</ul>
-				<li> German 🇩🇪</li>
+			</div>
+			<div lang="de">
+				<h3><span aria-hidden="true">🇩🇪</span> Deutsch</h3>
 				<ul>
-					<li> <a href="https://www.bundesarchiv.de/">Der Deutsche Bundesarchiv / Militaerarchiv</a></li>
-					<li> <a href="https://www.hsozkult.de/">H/SOZ/KULT</a></li>
-					<li> <a href="https://zms.bundeswehr.de/de">BunderswZentrum für Militärgeschichte und Sozialwissenschaften der Bundeswehr</a></li>
+					<li><a href="https://www.bundesarchiv.de/">Das Bundesarchiv / Militärarchiv</a></li>
+					<li><a href="https://www.hsozkult.de/">H-Soz-Kult</a></li>
+					<li><a href="https://zms.bundeswehr.de/de">Zentrum für Militärgeschichte und Sozialwissenschaften der Bundeswehr</a></li>
 				</ul>
-			</ul>
-			<p> If these links stop working, have another complaint, or you want to say "Thank You"/"Danke" feel free to drop me an e-mail: thomas.s.custer+bip@gmail.com</p>
-			<p> Sollten diese Links nicht mehr funktionieren, du ein weiteres Anliegen haben oder einfach nur „Danke“/„Thank You“ sagen wollen, kannst du mir gerne eine E-Mail schreiben: thomas.s.custer+bip@gmail.com</p>
-			
-			<p>Here are a few ideas on my mind:</p>
-			<ul>
-				<li> Start a project with SMART goals </li>
-				<li> Grasp the very basics for this blog -- Astro <a href="https://docs.astro.build">guide</a></li>
-				<li> Level up my skills for the project -- GoLang <a href="https://go.dev/doc/">docs</a></li>
-				<li> Tip a toe in market reasearch -- Hugo <a href="https://github.com/gohugoio/hugo">github</a></li>
-				<li> Tracking planned work -- Trello <a href="https://trello.com">no-link</a></li>
-				<li> Share progress/updates -- this </li>
-				<li> Retrospective -- the quadrant thing <a href="https://www.mural.co/templates/retrospective">link</a></li> 
-				
-			</ul>
+			</div>
+		</div>
+
+		<div class="contact">
 			<p>
-				Looking for more information? I linked some things above, you can click those to learn more.
+				If these links stop working, you have another complaint, or you want to say "Thank You", feel free to drop me an e-mail.
+				<br />
+				<span lang="de">
+					Sollten diese Links nicht mehr funktionieren, du ein weiteres Anliegen hast oder einfach nur „Danke“ sagen willst, schreib mir gerne eine E-Mail.
+				</span>
 			</p>
-			<p>
-				This project is to craft a static site generator in Golang.
-				The lens through which I make decisions is for the "foot-in-the-door" goal
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+			<a class="btn" href={`mailto:${email}`}>{email}</a>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		max-width: 760px;
+		padding: 24px 0 16px;
+	}
+	.hero h1 {
+		margin: 0 0 20px;
+		font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.5rem);
+	}
+	.hero .lede {
+		max-width: 620px;
+		margin-bottom: 32px;
+	}
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 10px 18px;
+		border: 1px solid var(--border-strong);
+		border-radius: 9px;
+		background: var(--bg-elevated);
+		color: var(--heading);
+		font-size: 0.93rem;
+		font-weight: 550;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+		transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+	}
+	.btn:hover {
+		border-color: var(--text-faint);
+		color: var(--heading);
+	}
+	.btn.primary {
+		border-color: var(--heading);
+		background: var(--heading);
+		color: var(--bg);
+	}
+	.btn.primary:hover {
+		opacity: 0.88;
+		color: var(--bg);
+	}
+
+	.section {
+		margin-top: 88px;
+	}
+	.section h2 {
+		margin: 0 0 8px;
+		font-size: 1.5rem;
+	}
+	.section-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 24px;
+	}
+	.section-head a {
+		font-size: 0.92rem;
+		font-weight: 550;
+		text-decoration: none;
+	}
+	.muted {
+		color: var(--text-muted);
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+		gap: 24px;
+	}
+
+	.split {
+		display: grid;
+		grid-template-columns: 1fr 2fr;
+		gap: 48px;
+	}
+	.roadmap {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: step;
+		border-top: 1px solid var(--border);
+	}
+	.roadmap li {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr auto;
+		gap: 12px;
+		align-items: baseline;
+		margin: 0;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--border);
+		counter-increment: step;
+	}
+	.roadmap li::before {
+		content: counter(step, decimal-leading-zero);
+		color: var(--text-faint);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+	}
+	.item {
+		color: var(--heading);
+		font-weight: 500;
+	}
+	.tool {
+		color: var(--text-muted);
+		font-size: 0.88rem;
+		text-align: right;
+	}
+
+	.panel {
+		padding: clamp(24px, 4vw, 40px);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		background: var(--bg-elevated);
+	}
+	.columns {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 32px;
+		margin-top: 28px;
+	}
+	.columns h3 {
+		margin: 0 0 10px;
+		font-size: 0.85rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+	.columns ul {
+		margin: 0;
+		padding-left: 1.1em;
+	}
+	.contact {
+		margin-top: 32px;
+		padding-top: 24px;
+		border-top: 1px solid var(--border);
+	}
+	.contact p {
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 760px) {
+		.split,
+		.columns {
+			grid-template-columns: 1fr;
+			gap: 24px;
+		}
+		.roadmap li {
+			grid-template-columns: 2.25rem 1fr;
+		}
+		.tool {
+			grid-column: 2;
+			text-align: left;
+		}
+		.section {
+			margin-top: 64px;
+		}
+	}
+</style>

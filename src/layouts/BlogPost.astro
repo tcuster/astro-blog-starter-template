@@ -1,85 +1,128 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	/** Minutes to read; shown next to the date when given. */
+	readingTime?: number;
+	/** Hide the "All posts" link and dates (e.g. for the About page). */
+	standalone?: boolean;
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, readingTime, standalone = false } = Astro.props;
 ---
 
-<html lang="en" class="dark">
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
+<BaseLayout title={title} description={description} image={heroImage}>
+	<article>
+		<header class="post-header">
+			{
+				!standalone && (
+					<a class="back" href="/blog">
+						<span aria-hidden="true">←</span> All posts
+					</a>
+				)
 			}
-			.hero-image {
-				width: 100%;
+			{
+				!standalone && (
+					<p class="meta">
+						<FormattedDate date={pubDate} />
+						{readingTime && (
+							<>
+								<span aria-hidden="true">·</span>
+								<span>{readingTime} min read</span>
+							</>
+						)}
+						{updatedDate && (
+							<>
+								<span aria-hidden="true">·</span>
+								<span>
+									Updated <FormattedDate date={updatedDate} />
+								</span>
+							</>
+						)}
+					</p>
+				)
 			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: bold;
-			}
-		</style>
-	</head>
+			<h1>{title}</h1>
+			{description && <p class="lede">{description}</p>}
+		</header>
 
-	<body class="bg-white text-black dark:bg-slate-900 dark:text-slate-100>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <img width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
-</html>
+		{
+			heroImage && (
+				<figure class="hero">
+					<img width={1020} height={510} src={heroImage} alt="" />
+				</figure>
+			)
+		}
+
+		<div class="prose">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.post-header {
+		margin-bottom: 40px;
+	}
+	.back {
+		display: inline-flex;
+		gap: 6px;
+		margin-bottom: 28px;
+		color: var(--text-muted);
+		font-size: 0.9rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+	.back:hover {
+		color: var(--heading);
+	}
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 0 0 14px;
+		color: var(--text-faint);
+		font-size: 0.9rem;
+	}
+	h1 {
+		margin: 0 0 16px;
+	}
+	.lede {
+		margin: 0;
+	}
+	.hero {
+		margin: 0 0 48px;
+	}
+	.hero img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+	}
+
+	/* Long-form content */
+	.prose {
+		font-size: 1.06rem;
+	}
+	.prose :global(> :first-child) {
+		margin-top: 0;
+	}
+	.prose :global(h1) {
+		font-size: 1.85rem;
+	}
+	.prose :global(h2) {
+		margin-top: 2.2em;
+	}
+	.prose :global(img) {
+		display: block;
+		margin: 2em auto;
+		border: 1px solid var(--border);
+	}
+	.prose :global(p) {
+		margin-bottom: 1.4em;
+	}
+</style>

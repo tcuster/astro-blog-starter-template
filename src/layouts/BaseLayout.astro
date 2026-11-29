@@ -1,0 +1,49 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	image?: string;
+	/** Use the wider content column (blog index, home page). */
+	wide?: boolean;
+}
+
+const { title, description, image, wide = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} image={image} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#content">Skip to content</a>
+		<Header />
+		<main id="content" class:list={{ wide }}>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.skip-link {
+		position: absolute;
+		left: 16px;
+		top: -60px;
+		z-index: 100;
+		padding: 8px 14px;
+		border-radius: 8px;
+		background: var(--accent);
+		color: var(--accent-contrast);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.skip-link:focus {
+		top: 12px;
+	}
+</style>
