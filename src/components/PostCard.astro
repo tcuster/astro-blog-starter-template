@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
+import { AUTHORS } from '../consts';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
@@ -8,7 +9,7 @@ interface Props {
 }
 
 const { post, featured = false } = Astro.props;
-const { title, description, pubDate, heroImage } = post.data;
+const { title, description, pubDate, heroImage, author } = post.data;
 ---
 
 <a class:list={['card', { featured }]} href={`/blog/${post.id}/`}>
@@ -21,7 +22,7 @@ const { title, description, pubDate, heroImage } = post.data;
 	}
 	<div class="body">
 		{featured && <span class="badge">Latest</span>}
-		<p class="date"><FormattedDate date={pubDate} /></p>
+		<p class="date">{AUTHORS[author].name} · <FormattedDate date={pubDate} /></p>
 		<h2 class="title">{title}</h2>
 		{description && <p class="desc">{description}</p>}
 		<span class="more">Read post <span aria-hidden="true">→</span></span>
