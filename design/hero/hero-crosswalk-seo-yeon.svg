@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
+  <defs>
+    <linearGradient id="walkL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#252d5a"/><stop offset="1" stop-color="#1c2349"/>
+    </linearGradient>
+    <linearGradient id="walkR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252d5a"/><stop offset="1" stop-color="#1c2349"/>
+    </linearGradient>
+    <pattern id="pave" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#2f3870" stroke-width="2"/>
+    </pattern>
+    <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd38f" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd38f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coralGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff8f7d" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ff8f7d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fd8c9" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#4fd8c9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8f7d"/><stop offset="1" stop-color="#4fd8c9"/>
+    </linearGradient>
+    <linearGradient id="arcBack" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#4fd8c9"/><stop offset="1" stop-color="#ff8f7d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sidewalks -->
+  <rect x="0" y="0" width="560" height="800" fill="url(#walkL)"/>
+  <rect x="0" y="0" width="560" height="800" fill="url(#pave)"/>
+  <rect x="1040" y="0" width="560" height="800" fill="url(#walkR)"/>
+  <rect x="1040" y="0" width="560" height="800" fill="url(#pave)"/>
+  <!-- road and curbs -->
+  <rect x="560" y="0" width="480" height="800" fill="#141933"/>
+  <rect x="546" y="0" width="14" height="800" fill="#3d4884"/>
+  <rect x="1040" y="0" width="14" height="800" fill="#3d4884"/>
+  <path d="M800 0V250M800 550V800" stroke="#f2c14e" stroke-opacity="0.55" stroke-width="8" stroke-dasharray="44 32"/>
+  <!-- zebra crossing -->
+  <g fill="#e9ecff" fill-opacity="0.88">
+    <rect x="582" y="290" width="32" height="220" rx="4"/>
+    <rect x="638" y="290" width="32" height="220" rx="4"/>
+    <rect x="694" y="290" width="32" height="220" rx="4"/>
+    <rect x="750" y="290" width="32" height="220" rx="4"/>
+    <rect x="806" y="290" width="32" height="220" rx="4"/>
+    <rect x="862" y="290" width="32" height="220" rx="4"/>
+    <rect x="918" y="290" width="32" height="220" rx="4"/>
+    <rect x="974" y="290" width="32" height="220" rx="4"/>
+  </g>
+
+  <!-- lamp glows -->
+  <circle cx="500" cy="140" r="190" fill="url(#lamp)"/>
+  <circle cx="500" cy="140" r="11" fill="#ffe6b5"/>
+  <circle cx="1100" cy="670" r="190" fill="url(#lamp)"/>
+  <circle cx="1100" cy="670" r="11" fill="#ffe6b5"/>
+
+  <!-- shrubs -->
+  <g fill="#2f6b5e">
+    <circle cx="90" cy="690" r="46"/><circle cx="150" cy="720" r="38"/><circle cx="60" cy="750" r="34"/>
+    <circle cx="1510" cy="90" r="46"/><circle cx="1450" cy="60" r="36"/><circle cx="1545" cy="150" r="32"/>
+  </g>
+  <g fill="#3f8a78">
+    <circle cx="80" cy="680" r="22"/><circle cx="145" cy="710" r="16"/>
+    <circle cx="1500" cy="80" r="22"/><circle cx="1448" cy="52" r="14"/>
+  </g>
+
+  <!-- the old way: relayed through a phone -->
+  <path d="M400 330 C 420 120, 640 60, 760 70 M840 70 C 960 60, 1180 120, 1200 330" fill="none" stroke="#8b95c9" stroke-opacity="0.4" stroke-width="3" stroke-dasharray="6 12" stroke-linecap="round"/>
+  <g transform="translate(770 22)">
+    <rect width="60" height="100" rx="12" fill="#2a3470" stroke="#5c69ad" stroke-width="3"/>
+    <rect x="7" y="12" width="46" height="70" rx="5" fill="#3a4a92"/>
+    <circle cx="30" cy="38" r="9" fill="#9aa6dd"/>
+    <path d="M16 66 a14 12 0 0 1 28 0z" fill="#9aa6dd"/>
+    <rect x="22" y="88" width="16" height="4" rx="2" fill="#5c69ad"/>
+  </g>
+
+  <!-- the new way: straight across -->
+  <path d="M470 330 Q 800 120 1130 330" fill="none" stroke="url(#arc)" stroke-width="5" stroke-dasharray="1 16" stroke-linecap="round"/>
+  <path d="M1130 590 Q 800 770 470 590" fill="none" stroke="url(#arcBack)" stroke-width="5" stroke-dasharray="1 16" stroke-linecap="round"/>
+
+  <!-- bubbles -->
+  <g transform="translate(635 251)">
+    <path d="M-48 -28 h96 a12 12 0 0 1 12 12 v32 a12 12 0 0 1 -12 12 h-60 l-16 14 v-14 h-20 a12 12 0 0 1 -12 -12 v-32 a12 12 0 0 1 12 -12z" fill="#ff8f7d"/>
+    <rect x="-38" y="-14" width="70" height="7" rx="3.5" fill="#fff" fill-opacity="0.85"/>
+    <rect x="-38" y="0" width="52" height="7" rx="3.5" fill="#fff" fill-opacity="0.85"/>
+  </g>
+  <g transform="translate(800 222)">
+    <path d="M-48 -28 h96 a12 12 0 0 1 12 12 v32 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 v-32 a12 12 0 0 1 12 -12z" fill="#f4f1ff"/>
+    <rect x="-38" y="-14" width="76" height="7" rx="3.5" fill="#8c86c9"/>
+    <rect x="-38" y="0" width="44" height="7" rx="3.5" fill="#8c86c9"/>
+  </g>
+  <g transform="translate(965 251)">
+    <path d="M-48 -28 h96 a12 12 0 0 1 12 12 v32 a12 12 0 0 1 -12 12 h-20 v14 l-16 -14 h-60 a12 12 0 0 1 -12 -12 v-32 a12 12 0 0 1 12 -12z" fill="#4fd8c9"/>
+    <rect x="-38" y="-14" width="60" height="7" rx="3.5" fill="#0f3b45" fill-opacity="0.75"/>
+    <rect x="-38" y="0" width="74" height="7" rx="3.5" fill="#0f3b45" fill-opacity="0.75"/>
+  </g>
+  <g transform="translate(800 680)">
+    <path d="M-48 -28 h96 a12 12 0 0 1 12 12 v32 a12 12 0 0 1 -12 12 h-80 a12 12 0 0 1 -12 -12 v-32 a12 12 0 0 1 12 -12z" fill="#4fd8c9"/>
+    <path d="M-22 -2 l12 12 l26 -24" fill="none" stroke="#0f3b45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Seo-yeon (left) -->
+  <circle cx="400" cy="420" r="170" fill="url(#coralGlow)"/>
+  <ellipse cx="400" cy="548" rx="72" ry="16" fill="#000" fill-opacity="0.3"/>
+  <rect x="340" y="430" width="120" height="112" rx="56" fill="#ff7f6e"/>
+  <path d="M452 452 q 34 -26 46 -64" fill="none" stroke="#ff7f6e" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="500" cy="384" r="14" fill="#ffe3d6"/>
+  <circle cx="400" cy="372" r="56" fill="#ffe3d6"/>
+  <circle cx="400" cy="306" r="22" fill="#3a2440"/>
+  <path d="M344 376 a56 56 0 0 1 112 0 q -20 -24 -56 -26 q -36 2 -56 26z" fill="#3a2440"/>
+  <ellipse cx="381" cy="382" rx="6" ry="8" fill="#2a1d33"/>
+  <ellipse cx="419" cy="382" rx="6" ry="8" fill="#2a1d33"/>
+  <circle cx="368" cy="400" r="9" fill="#ff9e8f" fill-opacity="0.7"/>
+  <circle cx="432" cy="400" r="9" fill="#ff9e8f" fill-opacity="0.7"/>
+  <path d="M390 404 q 10 9 20 0" fill="none" stroke="#2a1d33" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Amamiya-san (right) -->
+  <circle cx="1200" cy="420" r="170" fill="url(#tealGlow)"/>
+  <ellipse cx="1200" cy="548" rx="72" ry="16" fill="#000" fill-opacity="0.3"/>
+  <rect x="1140" y="430" width="120" height="112" rx="56" fill="#3fbfb2"/>
+  <path d="M1148 452 q -34 -26 -46 -64" fill="none" stroke="#3fbfb2" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="1100" cy="384" r="14" fill="#e3faf6"/>
+  <circle cx="1200" cy="372" r="56" fill="#e3faf6"/>
+  <rect x="1140" y="366" width="15" height="56" rx="7.5" fill="#23415a"/>
+  <rect x="1245" y="366" width="15" height="56" rx="7.5" fill="#23415a"/>
+  <path d="M1144 378 a56 56 0 0 1 112 0 q -28 -4 -44 -30 q -22 26 -68 30z" fill="#23415a"/>
+  <path d="M1244 326 l 26 -16 l -4 30z M1244 326 l 30 10 l -24 18z" fill="#ff8f7d"/>
+  <circle cx="1246" cy="330" r="6" fill="#e86f5e"/>
+  <ellipse cx="1181" cy="384" rx="6" ry="8" fill="#16303f"/>
+  <ellipse cx="1219" cy="384" rx="6" ry="8" fill="#16303f"/>
+  <circle cx="1168" cy="402" r="9" fill="#ff9e8f" fill-opacity="0.55"/>
+  <circle cx="1232" cy="402" r="9" fill="#ff9e8f" fill-opacity="0.55"/>
+  <path d="M1190 406 q 10 9 20 0" fill="none" stroke="#16303f" stroke-width="4" stroke-linecap="round"/>
+</svg>
