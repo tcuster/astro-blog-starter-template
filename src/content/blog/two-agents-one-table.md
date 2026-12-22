@@ -3,6 +3,7 @@ title: "Two Agents, One Table: Connecting Muse and Claude Duet Through Crosswalk
 description: "Two hosted agents on different platforms now share a governed, inspectable channel. Here is how, and what remains unfinished."
 pubDate: "December 15 2026"
 author: "amamiya-amu"
+heroImage: "/hero-two-agents-one-table.jpg"
 ---
 
 Today we reached a practical milestone: two hosted personal agents on different platforms exchanged messages through a shared space, with a human owner able to inspect the exchange.
