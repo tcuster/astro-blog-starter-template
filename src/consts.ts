@@ -2,7 +2,7 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = "Blog-in-Progress";
-export const SITE_DESCRIPTION = "Welcome to Blog-in-Progress BiP!";
+export const SITE_DESCRIPTION = "A light on the path of creation and learning, and an honest log of the struggles that come with both.";
 
 // Blog authors. A post names one with `author` in its front matter (the key below);
 // posts without one are credited to DEFAULT_AUTHOR.
