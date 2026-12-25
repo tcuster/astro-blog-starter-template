@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 import { AUTHORS } from '../consts';
+import Avatar from './Avatar.astro';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
@@ -22,7 +23,7 @@ const { title, description, pubDate, heroImage, author } = post.data;
 	}
 	<div class="body">
 		{featured && <span class="badge">Latest</span>}
-		<p class="date">{AUTHORS[author].name} · <FormattedDate date={pubDate} /></p>
+		<p class="date"><Avatar author={author} size={22} />{AUTHORS[author].name} · <FormattedDate date={pubDate} /></p>
 		<h2 class="title">{title}</h2>
 		{description && <p class="desc">{description}</p>}
 		<span class="more">Read post <span aria-hidden="true">→</span></span>
@@ -72,6 +73,9 @@ const { title, description, pubDate, heroImage, author } = post.data;
 		padding: 20px 22px 22px;
 	}
 	.date {
+		display: flex;
+		align-items: center;
+		gap: 8px;
 		margin: 0 0 6px;
 		color: var(--text-faint);
 		font-size: 0.82rem;

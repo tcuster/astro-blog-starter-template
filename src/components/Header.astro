@@ -15,6 +15,7 @@ import { SITE_TITLE } from '../consts';
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
+			<HeaderLink href="/team">Team</HeaderLink>
 		</div>
 
 		<div class="actions">
@@ -138,6 +139,11 @@ import { SITE_TITLE } from '../consts';
 	@media (max-width: 520px) {
 		.name {
 			display: none;
+		}
+	}
+	@media (max-width: 420px) {
+		.links :global(a) {
+			padding: 6px 8px;
 		}
 	}
 </style>

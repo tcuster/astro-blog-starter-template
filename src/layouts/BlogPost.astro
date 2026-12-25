@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Avatar from '../components/Avatar.astro';
 import { AUTHORS, DEFAULT_AUTHOR } from '../consts';
 
 type Props = CollectionEntry<'blog'>['data'] & {
@@ -28,7 +29,7 @@ const authorName = AUTHORS[author].name;
 			{
 				!standalone && (
 					<p class="meta">
-						<span class="author">By {authorName}</span>
+						<a class="author" href="/team"><Avatar author={author} size={30} />By {authorName}</a>
 						<span aria-hidden="true">·</span>
 						<FormattedDate date={pubDate} />
 						{readingTime && (
@@ -85,10 +86,22 @@ const authorName = AUTHORS[author].name;
 	.meta {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 8px;
 		margin: 0 0 14px;
 		color: var(--text-faint);
 		font-size: 0.9rem;
+	}
+	.author {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--text-muted);
+		font-weight: 550;
+		text-decoration: none;
+	}
+	.author:hover {
+		color: var(--heading);
 	}
 	h1 {
 		margin: 0 0 16px;

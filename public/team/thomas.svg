@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- Placeholder for Thomas until his own cartoon is drawn. Replace this file (same name) to swap it everywhere. -->
+<rect width="256" height="256" fill="#DDE5F7"/>
+<circle cx="212" cy="46" r="30" fill="#CAD5F0"/>
+<path d="M200 28 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#FFFFFF" opacity="0.9"/>
+<path d="M54 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFFFFF" opacity="0.8"/>
+<circle cx="128" cy="112" r="50" fill="#8C9BC4"/>
+<path d="M40 256 C44 200 84 176 128 176 C172 176 212 200 216 256 Z" fill="#8C9BC4"/>
+<text x="128" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="46" font-weight="700" fill="#FFFFFF">T</text>
+</svg>

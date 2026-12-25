@@ -1,0 +1,35 @@
+---
+import { AUTHORS, type AuthorId } from '../consts';
+
+interface Props {
+	author: AuthorId;
+	size?: number;
+	/** Override the picture, e.g. Amamiya-san's work look on the team page. */
+	src?: string;
+	class?: string;
+}
+
+const { author, size = 28, src, class: className } = Astro.props;
+const { name, avatar } = AUTHORS[author];
+---
+
+<img
+	class:list={['avatar', className]}
+	src={src ?? avatar}
+	alt={`${name}'s cartoon avatar`}
+	width={size}
+	height={size}
+	loading="lazy"
+	decoding="async"
+/>
+
+<style>
+	.avatar {
+		flex: none;
+		border-radius: 50%;
+		border: 2px solid var(--bg-elevated);
+		box-shadow: 0 0 0 1px var(--border);
+		background: var(--bg-subtle);
+		object-fit: cover;
+	}
+</style>
