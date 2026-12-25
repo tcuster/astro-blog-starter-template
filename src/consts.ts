@@ -6,10 +6,11 @@ export const SITE_DESCRIPTION = "Welcome to Blog-in-Progress BiP!";
 
 // Blog authors. A post names one with `author` in its front matter (the key below);
 // posts without one are credited to DEFAULT_AUTHOR.
+// `avatar` is the cartoon shown in bylines (files in public/team/).
 export const AUTHORS = {
-	thomas: { name: "Thomas" },
-	"yeon-seo-yeon": { name: "Yeon Seo-yeon" },
-	"amamiya-amu": { name: "Amamiya Amu" },
+	thomas: { name: "Thomas", avatar: "/team/thomas.svg" },
+	"yeon-seo-yeon": { name: "Yeon Seo-yeon", avatar: "/team/seo-yeon.svg" },
+	"amamiya-amu": { name: "Amamiya Amu", avatar: "/team/amamiya-weekend.svg" },
 } as const;
 
 export type AuthorId = keyof typeof AUTHORS;
